@@ -1,0 +1,32 @@
+-- ServerScriptService > AutoCollectSeashells.lua
+
+local SeashellFolder = workspace:WaitForChild("Seashells")
+
+local function collectShell(shell)
+	if not shell:IsA("BasePart") then
+		return
+	end
+
+	-- Award the seashell to all players
+	for _, player in pairs(game.Players:GetPlayers()) do
+		local leaderstats = player:FindFirstChild("leaderstats")
+
+		if leaderstats then
+			local shells = leaderstats:FindFirstChild("Seashells")
+
+			if shells then
+				shells.Value += 1
+			end
+		end
+	end
+
+	shell:Destroy()
+end
+
+while true do
+	for _, shell in pairs(SeashellFolder:GetChildren()) do
+		collectShell(shell)
+	end
+
+	task.wait(1) -- Collect every second
+end
